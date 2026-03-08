@@ -31,10 +31,21 @@ export function formatBillingErrorMessage(provider?: string, model?: string): st
   const modelName = model?.trim();
   const providerLabel =
     providerName && modelName ? `${providerName} (${modelName})` : providerName || undefined;
+  const recoveryCmd = providerName
+    ? `openclaw auth clear-billing-cooldown ${providerName}`
+    : "openclaw auth clear-billing-cooldown";
   if (providerLabel) {
-    return `⚠️ ${providerLabel} returned a billing error — your API key has run out of credits or has an insufficient balance. Check your ${providerName} billing dashboard and top up or switch to a different API key.`;
+    return (
+      `⚠️ ${providerLabel} returned a billing error — your API key has run out of credits or has an insufficient balance. ` +
+      `Check your ${providerName} billing dashboard and top up or switch to a different API key.\n` +
+      `  → Once topped up, resume with: ${recoveryCmd}`
+    );
   }
-  return "⚠️ API provider returned a billing error — your API key has run out of credits or has an insufficient balance. Check your provider's billing dashboard and top up or switch to a different API key.";
+  return (
+    "⚠️ API provider returned a billing error — your API key has run out of credits or has an insufficient balance. " +
+    "Check your provider's billing dashboard and top up or switch to a different API key.\n" +
+    `  → Once topped up, resume with: ${recoveryCmd}`
+  );
 }
 
 export const BILLING_ERROR_USER_MESSAGE = formatBillingErrorMessage();

@@ -10,6 +10,7 @@ import {
   modelsAuthOrderGetCommand,
   modelsAuthOrderSetCommand,
   modelsAuthPasteTokenCommand,
+  modelsAuthClearBillingCooldownCommand,
   modelsAuthSetupTokenCommand,
   modelsFallbacksAddCommand,
   modelsFallbacksClearCommand,
@@ -372,6 +373,25 @@ export function registerModelsCli(program: Command) {
           {
             profileId: opts.profileId as string | undefined,
             yes: Boolean(opts.yes),
+          },
+          defaultRuntime,
+        );
+      });
+    });
+
+  auth
+    .command("clear-billing-cooldown")
+    .description(
+      "Clear a billing cooldown after topping up credits — resumes without gateway restart",
+    )
+    .argument("[provider]", "Provider id (e.g. anthropic). Clears all providers if omitted.")
+    .option("--agent <id>", "Agent id (uses default agent dir if omitted)")
+    .action(async (provider: string | undefined, opts) => {
+      await runModelsCommand(async () => {
+        await modelsAuthClearBillingCooldownCommand(
+          {
+            provider,
+            agent: opts.agent as string | undefined,
           },
           defaultRuntime,
         );

@@ -10,6 +10,7 @@ export {
   modelsAuthPasteTokenCommand,
   modelsAuthSetupTokenCommand,
 } from "./models/auth.js";
+export { modelsAuthClearBillingCooldownCommand } from "./models/auth-clear-billing-cooldown.js";
 export {
   modelsAuthOrderClearCommand,
   modelsAuthOrderGetCommand,

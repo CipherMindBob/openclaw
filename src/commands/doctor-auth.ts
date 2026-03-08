@@ -214,7 +214,10 @@ export function resolveUnusableProfileHint(params: {
 }): string {
   if (params.kind === "disabled") {
     if (params.reason === "billing") {
-      return "Top up credits (provider billing) or switch provider.";
+      return (
+        "Top up credits, then run: openclaw auth clear-billing-cooldown\n" +
+        "  (or: openclaw gateway restart as a fallback)"
+      );
     }
     if (params.reason === "auth_permanent" || params.reason === "auth") {
       return "Refresh or replace credentials, then retry.";
